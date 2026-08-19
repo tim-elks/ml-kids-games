@@ -6,6 +6,9 @@ __pycache__/
 # C extensions
 *.so
 
+# pycharm
+.idea/
+
 # Distribution / packaging
 .Python
 build/
@@ -216,3 +219,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Terraform
+infrastructure/.terraform/
+infrastructure/*.tfstate
+infrastructure/*.tfstate.backup
+infrastructure/.terraform.lock.hcl
+infrastructure/terraform.tfvars
+
+# Local env files (use .env.example instead)
+backend/.env
+
