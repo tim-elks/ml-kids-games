@@ -1,39 +1,24 @@
-import random
-from fastapi import APIRouter
-from pydantic import BaseModel
+from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel, Field
+from app.services.bedrock import generate_story_step
 
 router = APIRouter()
 
-WORD_BANK = [
-    {"word": "cat",   "prompt": "Which word means a furry animal that meows? 🐱"},
-    {"word": "dog",   "prompt": "Which word means a friendly animal that barks? 🐶"},
-    {"word": "sun",   "prompt": "Which word means the bright light in the sky? ☀️"},
-    {"word": "ball",  "prompt": "Which word means a round toy you can kick or throw? ⚽"},
-    {"word": "fish",  "prompt": "Which word means an animal that swims in the sea? 🐟"},
-    {"word": "tree",  "prompt": "Which word means a tall plant with leaves and branches? 🌳"},
-    {"word": "house", "prompt": "Which word means a place where a family lives? 🏠"},
-    {"word": "book",  "prompt": "Which word means something you read with pages? 📖"},
-]
 
-DISTRACTORS = ["car", "bat", "map", "pig", "hat", "cup", "box", "fan", "log", "bed"]
+class NextSentenceRequest(BaseModel):
+    history: list[str] = Field(default_factory=list, description="Completed sentences so far")
 
 
-class GuessWordChallenge(BaseModel):
-    prompt: str
-    choices: list[str]
-    answer: str
+class NextSentenceResponse(BaseModel):
+    sentence_with_gap: str = Field(description="Story sentence with ___ marking the gap")
+    choices: list[str] = Field(description="Three equally valid words to fill the gap")
+    word_type: str = Field(description="Part of speech of the gapped word")
 
 
-@router.get("/guess-word", response_model=GuessWordChallenge)
-def get_guess_word_challenge():
-    item = random.choice(WORD_BANK)
-    distractors = random.sample(
-        [d for d in DISTRACTORS if d != item["word"]], k=2
-    )
-    choices = distractors + [item["word"]]
-    random.shuffle(choices)
-    return GuessWordChallenge(
-        prompt=item["prompt"],
-        choices=choices,
-        answer=item["word"],
-    )
+@router.post("/story/next-sentence", response_model=NextSentenceResponse)
+def get_next_sentence(request: NextSentenceRequest):
+    try:
+        result = generate_story_step(request.history)
+    except RuntimeError as e:
+        raise HTTPException(status_code=502, detail=str(e))
+    return NextSentenceResponse(**result)

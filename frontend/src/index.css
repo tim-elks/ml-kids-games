@@ -174,3 +174,110 @@ h2 {
 
 .result-message.success { color: #155724; }
 .result-message.error   { color: #721c24; }
+
+/* ── Story Game ─────────────────────────────────────── */
+.story-box {
+  max-width: 700px;
+  text-align: left;
+}
+
+.story-subtitle {
+  color: #888;
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+  text-align: center;
+}
+
+.story-history {
+  background: #f9f7ff;
+  border-left: 4px solid #9b7de8;
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.25rem;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #444;
+}
+
+.story-sentence.current {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: #2d2d2d;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.blank-slot {
+  display: inline-block;
+  border-bottom: 3px solid #764ba2;
+  min-width: 80px;
+  margin: 0 4px;
+  color: transparent;
+  font-style: italic;
+}
+
+.filled-word {
+  display: inline-block;
+  background: #e8d5ff;
+  border-radius: 6px;
+  padding: 1px 8px;
+  margin: 0 4px;
+  color: #5a3fa0;
+  font-weight: 700;
+  border-bottom: 3px solid #764ba2;
+}
+
+.story-prompt {
+  font-size: 0.95rem;
+  color: #888;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.chosen-feedback {
+  font-size: 1.1rem;
+  color: #5a3fa0;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.story-choices {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.story-choice {
+  flex: 1 1 auto;
+  min-width: 100px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.story-choice.selected {
+  background: #e8d5ff;
+  border-color: #764ba2;
+  color: #5a3fa0;
+}
+
+.story-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.loading-text {
+  color: #888;
+  font-style: italic;
+  text-align: center;
+  margin: 1rem 0;
+}
+
+.error-text {
+  color: #dc3545;
+  text-align: center;
+}
